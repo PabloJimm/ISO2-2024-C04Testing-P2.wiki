@@ -1,4 +1,6 @@
- Método AsignarCuenta(Cliente cliente)
+## **1. PseudoCodigo**
+ 
+Método AsignarCuenta(Cliente cliente)
   
     Si cliente es nulo → Lanzar Excepción "El cliente no puede ser nulo"
 
