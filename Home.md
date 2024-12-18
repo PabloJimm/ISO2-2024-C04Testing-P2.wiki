@@ -111,17 +111,16 @@ La combinación de valores para cada variable es la siguiente:
 
 La fórmula para obtener el número total de casos de prueba es:  
 
-\[
+$$
 \text{Total Casos} = (\text{Valores Edad}) \times (\text{Valores isEstudiante}) \times (\text{Valores isDesplazado})
-\]
+$$
 
 Sustituyendo los valores:  
 
-\[
+$$
 \text{Total Casos} = 7 \times 2 \times 2 = 28
-\]
+$$
 
----
 
 ### **Resumen**
 
