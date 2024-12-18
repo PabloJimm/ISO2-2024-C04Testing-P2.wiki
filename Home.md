@@ -155,7 +155,7 @@ Cada valor debe aparecer al menos **una vez** en los casos de prueba. A continua
 Este conjunto garantiza que **cada valor posible** de las variables relevantes se utiliza al menos **una vez**, cumpliendo con la técnica **Each-Use**.
 
 
-## **6. Conjunto de Pruebas - Todas las combinaciones posibles**
+## **6. Conjunto de Pruebas Pairwise**
 
 Aquí están las **28 combinaciones** posibles de las variables:
 
@@ -207,91 +207,143 @@ Aquí están las **28 combinaciones** posibles de las variables:
 Este conjunto representa todas las combinaciones posibles y es más exhaustivo que el enfoque Pairwise, pero con un costo más alto en términos de número de pruebas.
 
 
-## **7. Conjunto de pruebas para cobertura de decisiones**
+## **7. Conjunto de pruebas para cobertura de decisiones - Todos los ejemplos posibles**
 
-Cada **if** en el código debe evaluarse a `true` y `false` al menos una vez para garantizar que todas las decisiones sean cubiertas. A continuación, se presenta un conjunto de pruebas que cubre las decisiones lógicas en el método `AsignarCuenta`.
+El objetivo es cubrir todas las decisiones del método `AsignarCuenta`, evaluando cada una de las condiciones `if` a `true` y `false`.
 
-| **Caso** | **Condición**                         | **Edad** | **isEstudiante** | **isDesplazado** | **Resultado Esperado**               |
-|----------|---------------------------------------|----------|------------------|------------------|---------------------------------------------|
-| 1        | `!isMayorEdad && isEstudiante && !isDesplazado` | 17       | true             | false            | Cuenta Confort                         |
-| 2        | `edad < 25 && isEstudiante && isDesplazado`    | 20       | true             | true             | Cuenta Vamos que tú puedes             |
-| 3        | `edad > 25 && !isEstudiante && !isDesplazado`  | 26       | false            | false            | Cuenta Independízate que va siendo hora |
-| 4        | Default (ninguna condición verdadera) | 70       | true             | false            | No se ha encontrado Cuenta              |
+### **Decisiones identificadas:**
+
+1. **Decisión 1**: `!isMayorEdad && isEstudiante && !isDesplazado`  
+   → Se asigna "Cuenta Confort".
+
+2. **Decisión 2**: `edad < 25 && isEstudiante && isDesplazado`  
+   → Se asigna "Cuenta Vamos que tú puedes".
+
+3. **Decisión 3**: `isMayorEdad && !(edad > 25) && !isEstudiante && !isDesplazado`  
+   → Se asigna "Cuenta Ahorra ahora que puedes".
+
+4. **Decisión 4**: `isMayorEdad && !isEstudiante && isDesplazado`  
+   → Se asigna "Cuenta Saltando del Nido".
+
+5. **Decisión 5**: `edad > 25 && !isEstudiante && !isDesplazado`  
+   → Se asigna "Cuenta Independízate que va siendo hora".
+
+6. **Decisión 6**: `edad > 25 && !isEstudiante && isDesplazado`  
+   → Se asigna "Cuenta Bienvenido a la Vida Adulta".
+
+7. **Default**: Ninguna condición es verdadera.  
+   → Muestra "No se ha encontrado Cuenta para usted".
+
+---
+
+### **Conjunto de Pruebas - Evaluación completa de decisiones**
+
+| **Caso** | **Edad** | **isEstudiante** | **isDesplazado** | **Condición Evaluada**                      | **Resultado Esperado**                        |
+|----------|----------|------------------|------------------|---------------------------------------------|----------------------------------------------|
+| 1        | 17       | true             | false            | `!isMayorEdad && isEstudiante && !isDesplazado` → **true**  | Cuenta Confort                                |
+| 2        | 20       | true             | true             | `edad < 25 && isEstudiante && isDesplazado` → **true**      | Cuenta Vamos que tú puedes                    |
+| 3        | 18       | false            | false            | `isMayorEdad && !(edad > 25) && !isEstudiante && !isDesplazado` → **true** | Cuenta Ahorra ahora que puedes                |
+| 4        | 18       | false            | true             | `isMayorEdad && !isEstudiante && isDesplazado` → **true**   | Cuenta Saltando del Nido                      |
+| 5        | 26       | false            | false            | `edad > 25 && !isEstudiante && !isDesplazado` → **true**    | Cuenta Independízate que va siendo hora       |
+| 6        | 26       | false            | true             | `edad > 25 && !isEstudiante && isDesplazado` → **true**     | Cuenta Bienvenido a la Vida Adulta            |
+| 7        | 70       | true             | false            | Ninguna condición verdadera → Default       | No se ha encontrado Cuenta                    |
+| 8        | 17       | false            | false            | `!isMayorEdad && isEstudiante && !isDesplazado` → **false** | No se ha encontrado Cuenta                    |
+| 9        | 18       | true             | false            | `edad < 25 && isEstudiante && isDesplazado` → **false**     | Cuenta Confort                                |
+| 10       | 26       | true             | true             | `isMayorEdad && !(edad > 25) && !isEstudiante && !isDesplazado` → **false** | No se ha encontrado Cuenta                    |
+| 11       | 26       | true             | false            | `isMayorEdad && !isEstudiante && isDesplazado` → **false**  | No se ha encontrado Cuenta                    |
+| 12       | 70       | true             | false            | `edad > 25 && !isEstudiante && !isDesplazado` → **false**   | No se ha encontrado Cuenta                    |
+| 13       | 70       | true             | true             | `edad > 25 && !isEstudiante && isDesplazado` → **false**    | No se ha encontrado Cuenta                    |
 
 ---
 
 ### **Explicación**
 
-1. **Condiciones evaluadas**:
-   - **Condición 1**: Se evalúa cuando el cliente es menor de edad, es estudiante y no está desplazado.
-   - **Condición 2**: Se evalúa cuando el cliente es estudiante, desplazado y menor de 25 años.
-   - **Condición 3**: Se evalúa cuando el cliente es mayor de 25 años, no es estudiante y no está desplazado.
-   - **Condición 4**: Se evalúa cuando ninguna de las condiciones anteriores es verdadera.
+1. **Cobertura de Decisiones**:
+   - Cada condición lógica (cada `if`) se evalúa a `true` y a `false` al menos una vez.
+   - Esto asegura que todas las ramas del código sean probadas.
 
-2. **Cobertura de decisiones**: Este conjunto asegura que se prueba cada una de las condiciones `if` en el método, garantizando que se evalúan tanto como `true` como `false` al menos una vez.
+2. **Optimización**:
+   - Aunque se podría generar más casos, este conjunto asegura que se cumplen los requisitos de cobertura de decisiones con un total de **13 casos de prueba**.
 
-Con este conjunto de pruebas, se asegura que todas las decisiones en el código sean evaluadas correctamente.
+## **8. Conjunto de pruebas para cobertura MC/DC - Extendido**
 
-## **8. Conjunto de pruebas para cobertura MC/DC**
-
-La cobertura **MC/DC** (Modified Condition/Decision Coverage) asegura que cada condición individual dentro de una decisión afecta el resultado de la decisión. Para alcanzar esta cobertura, es necesario probar todas las condiciones de forma que se pueda observar su impacto individual en el resultado. A continuación, se presenta un conjunto de pruebas que cubre las condiciones de decisión en el método `AsignarCuenta`.
-
-| **Caso** | **Edad** | **isEstudiante** | **isDesplazado** | **Condición Evaluada** | **Resultado Esperado**             |
-|----------|----------|------------------|------------------|------------------------|-------------------------------------|
-| 1        | 17       | true             | false            | `!A && B && !C`         | Cuenta Confort                      |
-| 2        | 20       | true             | true             | `edad < 25 && B && C`   | Cuenta Vamos que tú puedes         |
-| 3        | 26       | false            | true             | `A && !B && C`          | Cuenta Bienvenido a la Vida Adulta |
-| 4        | 26       | false            | false            | `edad > 25 && !B && !C` | Cuenta Independízate que va siendo hora |
+| **Caso** | **Edad** | **isEstudiante** | **isDesplazado** | **Condición Evaluada**                      | **Resultado Esperado**             |
+|----------|----------|------------------|------------------|---------------------------------------------|-------------------------------------|
+| 1        | 17       | true             | false            | `!A && B && !C` → **true**                  | Cuenta Confort                     |
+| 2        | 18       | true             | true             | `edad < 25 && B && C` → **true**            | Cuenta Vamos que tú puedes         |
+| 3        | 18       | false            | false            | `A && !(edad > 25) && !B && !C` → **true**  | Cuenta Ahorra ahora que puedes     |
+| 4        | 18       | false            | true             | `A && !B && C` → **true**                   | Cuenta Saltando del Nido           |
+| 5        | 26       | false            | false            | `edad > 25 && !B && !C` → **true**          | Cuenta Independízate que va siendo hora |
+| 6        | 26       | false            | true             | `edad > 25 && !B && C` → **true**           | Cuenta Bienvenido a la Vida Adulta |
+| 7        | 70       | true             | false            | Default (ninguna condición verdadera)       | No se ha encontrado Cuenta         |
+| 8        | 17       | false            | false            | `!A && B && !C` → **false**                 | No se ha encontrado Cuenta         |
+| 9        | 20       | true             | false            | `edad < 25 && B && C` → **false**           | Cuenta Confort                     |
+| 10       | 26       | true             | false            | `A && !(edad > 25) && !B && !C` → **false** | No se ha encontrado Cuenta         |
+| 11       | 26       | false            | false            | `A && !B && C` → **false**                  | No se ha encontrado Cuenta         |
+| 12       | 70       | false            | true             | `edad > 25 && !B && C` → **false**          | No se ha encontrado Cuenta         |
+| 13       | 70       | false            | false            | `edad > 25 && !B && !C` → **false**         | No se ha encontrado Cuenta         |
+| 14       | 20       | false            | true             | `edad < 25 && B && C` → **true**            | No se ha encontrado Cuenta         |
 
 ---
 
-### **Explicación**
+### **Explicación de los casos adicionales**
 
-1. **Condiciones evaluadas**:
-   - **Condición 1**: El cliente es menor de edad, es estudiante y no está desplazado.
-   - **Condición 2**: El cliente tiene menos de 25 años, es estudiante y está desplazado.
-   - **Condición 3**: El cliente es mayor de 25 años, no es estudiante y está desplazado.
-   - **Condición 4**: El cliente tiene más de 25 años, no es estudiante y no está desplazado.
+1. **Aislando condiciones específicas**:  
+   Se incluyen casos donde las condiciones son evaluadas de forma más granular, afectando únicamente una parte del resultado mientras otras condiciones permanecen constantes. Por ejemplo:
+   - Caso 9 verifica que el par `edad < 25` y `!C` afecta correctamente la condición `edad < 25 && B && C`.
 
-2. **Cobertura MC/DC**: Este conjunto asegura que se evalúan todas las condiciones de forma independiente, garantizando que cada condición afecta el resultado de la decisión correspondiente.
-
-Este conjunto de pruebas cubre **todas las condiciones individuales** y cómo afectan el resultado de las decisiones en el código, cumpliendo con los requisitos de MC/DC.
+2. **Evitar dependencias entre condiciones**:  
+   Al introducir combinaciones adicionales, reducimos el riesgo de que dependencias entre las condiciones afecten las pruebas de forma no controlada.
 
 ## **9. Comentario sobre el número de pruebas**
 
-En este punto, se realiza un análisis sobre la cobertura alcanzada en función de las técnicas de pruebas utilizadas. A continuación se presenta un resumen de las pruebas realizadas en los puntos anteriores:
-
-### **Combinatoria total (28 casos)**
-
-- **Combinatoria total** cubre todas las combinaciones posibles de las variables de entrada, lo que resulta en **28 casos de prueba**. 
-- Esta estrategia asegura que se evalúan todas las combinaciones, pero resulta poco eficiente debido al alto número de casos.
-
-### **Each-Use (7 casos)**
-
-- **Each-Use** reduce significativamente la cantidad de pruebas, ya que solo cubre un caso para cada valor posible de las variables de entrada, lo que da un total de **7 casos de prueba**.
-- Esta técnica es más eficiente en términos de número de pruebas, pero no garantiza la cobertura completa de las combinaciones.
-
-### **Pairwise (5 casos)**
-
-- **Pairwise** cubre todas las combinaciones por pares entre las variables, lo que da como resultado **5 casos de prueba**. 
-- Esta técnica es una buena opción intermedia, ya que asegura que todas las relaciones entre las variables sean probadas, pero con un número más bajo de pruebas que la combinatoria total.
-
-### **Cobertura de Decisiones (4 casos)**
-
-- **Cobertura de decisiones** cubre todas las decisiones del método `AsignarCuenta`, garantizando que todas las condiciones `if` se evalúan a `true` y a `false` al menos una vez. Se requieren **4 casos de prueba** para lograr esta cobertura.
-- Esta técnica asegura que se prueban las distintas ramas del código de manera completa.
-
-### **Cobertura MC/DC (4 casos)**
-
-- **Cobertura MC/DC** cubre todas las condiciones de forma que cada una influye en el resultado de las decisiones. Para lograrlo, se requieren **4 casos de prueba**.
-- Esta técnica es más rigurosa que la cobertura de decisiones, ya que garantiza que cada condición afecta el resultado de la decisión correspondiente.
+En este punto se analiza la cobertura alcanzada tras realizar las pruebas utilizando diferentes técnicas. A continuación, se incluye un resumen actualizado con los casos revisados:
 
 ---
 
-### **Conclusión sobre la cobertura alcanzada**
+### **1. Combinatoria total (28 casos)**
 
-- La combinación de las técnicas **Pairwise** y **MC/DC** proporciona una cobertura eficiente y robusta, con un número reducido de pruebas.
-- **Each-Use** es útil para probar cada valor al menos una vez, pero no cubre todas las combinaciones de variables.
-- **Combinatoria total** es la más exhaustiva, pero genera un número de casos de prueba muy alto que no es necesario para garantizar una cobertura efectiva.
+- **Descripción**: Cubre **todas las combinaciones posibles** de las variables de entrada (edad, estudiante, desplazado). 
+- **Total de casos**: 28.
+- **Ventaja**: Garantiza una cobertura exhaustiva.
+- **Desventaja**: Genera un número elevado de pruebas, lo que puede ser innecesario en términos de eficiencia.
 
-En resumen, las técnicas **Pairwise** y **MC/DC** ofrecen un balance adecuado entre eficiencia y cobertura, mientras que las otras técnicas proporcionan enfoques alternativos dependiendo de los objetivos de las pruebas.
+---
+
+### **2. Each-Use (7 casos)**
+
+- **Descripción**: Cubre al menos una vez cada valor posible de cada variable.
+- **Total de casos**: 7.
+- **Ventaja**: Permite una cobertura básica de valores con un número muy reducido de pruebas.
+- **Desventaja**: No garantiza la cobertura de interacciones entre variables ni las combinaciones.
+
+---
+
+### **3. Pairwise (28 casos)**
+
+- **Descripción**: Cubre todas las combinaciones **por pares** de las variables relevantes (edad, estudiante, desplazado).
+---
+
+### **4. Cobertura de Decisiones (13 casos)**
+
+- **Descripción**: Evalúa cada condición lógica (`if`) del método al menos una vez como `true` y `false`.
+- **Total de casos**: 13.
+- **Ventaja**: Proporciona una cobertura completa de todas las decisiones del código, asegurando que todas las ramas se evalúan.
+---
+
+### **5. Cobertura MC/DC Extendida (14 casos)**
+
+- **Descripción**: Garantiza que **cada condición individual** dentro de una decisión afecta el resultado de la misma. Se han añadido casos adicionales para cubrir combinaciones más específicas y reducir las dependencias entre condiciones.
+- **Total de casos**: 14.
+- **Ventaja**: Ofrece un equilibrio entre exhaustividad y eficiencia, cubriendo todas las condiciones de forma aislada y considerando sus interacciones.
+- **Desventaja**: Incrementa ligeramente el número de pruebas frente a la MC/DC básica, pero sigue siendo mucho más eficiente que la combinatoria total.
+
+---
+
+### **Conclusión sobre la cobertura**
+
+- **Eficiencia vs. Exhaustividad**: Las técnicas **Pairwise** y **MC/DC Extendida** ofrecen un excelente equilibrio. Con **14 casos en MC/DC**, se obtiene una cobertura robusta y detallada, sin necesidad de realizar las 28 pruebas de la combinatoria total.
+- **Each-Use**: Útil para cubrir valores individuales de forma básica, pero insuficiente para analizar interacciones.
+- **Decisiones (13 casos)**: Asegura una cobertura lógica completa, pero no garantiza que todas las condiciones sean evaluadas individualmente como en MC/DC.
+- **Cobertura alcanzada**: Con **MC/DC Extendida**, se logra una cobertura rigurosa sin caer en el costo de pruebas innecesarias, siendo la técnica recomendada para este caso.
+
