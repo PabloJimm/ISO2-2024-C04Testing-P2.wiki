@@ -155,27 +155,57 @@ Cada valor debe aparecer al menos **una vez** en los casos de prueba. A continua
 Este conjunto garantiza que **cada valor posible** de las variables relevantes se utiliza al menos **una vez**, cumpliendo con la técnica **Each-Use**.
 
 
-## **6. Conjunto de pruebas Pairwise**
+## **6. Conjunto de Pruebas - Todas las combinaciones posibles**
 
-La combinación **Pairwise** busca cubrir todas las combinaciones por pares entre las variables. A continuación, se presenta un conjunto de pruebas que cubre todas las combinaciones posibles de los pares de variables:
+Aquí están las **28 combinaciones** posibles de las variables:
 
-| **Caso** | **Edad** | **isEstudiante** | **isDesplazado** | **Resultado Esperado**                  |
-|----------|----------|------------------|------------------|----------------------------------------|
-| 1        | 17       | true             | false            | Cuenta Confort                         |
-| 2        | 18       | true             | true             | Cuenta Vamos que tú puedes             |
-| 3        | 25       | false            | false            | Cuenta Ahorra ahora que puedes         |
-| 4        | 26       | false            | true             | Cuenta Bienvenido a la Vida Adulta     |
-| 5        | 70       | true             | false            | No se ha encontrado Cuenta             |
+| **Caso** | **Edad** | **isEstudiante** | **isDesplazado** | **Resultado Esperado**                    |
+|----------|----------|------------------|------------------|------------------------------------------|
+| 1        | -1       | true             | true             | Error: "La edad no puede ser negativa"   |
+| 2        | -1       | true             | false            | Error: "La edad no puede ser negativa"   |
+| 3        | -1       | false            | true             | Error: "La edad no puede ser negativa"   |
+| 4        | -1       | false            | false            | Error: "La edad no puede ser negativa"   |
+| 5        | 0        | true             | true             | No se ha encontrado Cuenta               |
+| 6        | 0        | true             | false            | No se ha encontrado Cuenta               |
+| 7        | 0        | false            | true             | No se ha encontrado Cuenta               |
+| 8        | 0        | false            | false            | No se ha encontrado Cuenta               |
+| 9        | 17       | true             | true             | Cuenta Vamos que tú puedes               |
+| 10       | 17       | true             | false            | Cuenta Confort                           |
+| 11       | 17       | false            | true             | No se ha encontrado Cuenta               |
+| 12       | 17       | false            | false            | No se ha encontrado Cuenta               |
+| 13       | 18       | true             | true             | Cuenta Vamos que tú puedes               |
+| 14       | 18       | true             | false            | Cuenta Confort                           |
+| 15       | 18       | false            | true             | Cuenta Saltando del Nido                 |
+| 16       | 18       | false            | false            | Cuenta Ahorra ahora que puedes           |
+| 17       | 25       | true             | true             | Cuenta Vamos que tú puedes               |
+| 18       | 25       | true             | false            | Cuenta Confort                           |
+| 19       | 25       | false            | true             | Cuenta Saltando del Nido                 |
+| 20       | 25       | false            | false            | Cuenta Ahorra ahora que puedes           |
+| 21       | 26       | true             | true             | No se ha encontrado Cuenta               |
+| 22       | 26       | true             | false            | No se ha encontrado Cuenta               |
+| 23       | 26       | false            | true             | Cuenta Bienvenido a la Vida Adulta       |
+| 24       | 26       | false            | false            | Cuenta Independízate que va siendo hora  |
+| 25       | 70       | true             | true             | No se ha encontrado Cuenta               |
+| 26       | 70       | true             | false            | No se ha encontrado Cuenta               |
+| 27       | 70       | false            | true             | Cuenta Bienvenido a la Vida Adulta       |
+| 28       | 70       | false            | false            | Cuenta Independízate que va siendo hora  |
 
 ---
 
 ### **Explicación**
 
-1. **Edad y isEstudiante**: Se cubren las combinaciones por pares de la edad (`17, 18, 25, 26, 70`) y si es estudiante (`true, false`).
-2. **Edad y isDesplazado**: Se cubren las combinaciones por pares de la edad y si está desplazado (`true, false`).
-3. **isEstudiante y isDesplazado**: Se cubren las combinaciones por pares de si es estudiante y si está desplazado.
+1. **Número total de combinaciones**:
+   - Variables y valores:
+     - **Edad**: `-1, 0, 17, 18, 25, 26, 70` → 7 valores.
+     - **isEstudiante**: `true, false` → 2 valores.
+     - **isDesplazado**: `true, false` → 2 valores.
+   - Total de combinaciones: \( 7 \times 2 \times 2 = 28 \).
 
-Este conjunto de pruebas cubre **todas las combinaciones por pares**, asegurando que se testean todas las relaciones posibles entre las variables.
+2. **Resultado esperado**:
+   - Cada combinación ha sido evaluada según las condiciones del método `AsignarCuenta`.
+
+Este conjunto representa todas las combinaciones posibles y es más exhaustivo que el enfoque Pairwise, pero con un costo más alto en términos de número de pruebas.
+
 
 ## **7. Conjunto de pruebas para cobertura de decisiones**
 
