@@ -329,22 +329,17 @@ En este punto se analiza la cobertura alcanzada tras realizar las pruebas utiliz
 
 - **Descripción**: Evalúa cada condición lógica (`if`) del método al menos una vez como `true` y `false`.
 - **Total de casos**: 13.
-- **Ventaja**: Proporciona una cobertura completa de todas las decisiones del código, asegurando que todas las ramas se evalúan.
 ---
 
 ### **5. Cobertura MC/DC Extendida (14 casos)**
 
 - **Descripción**: Garantiza que **cada condición individual** dentro de una decisión afecta el resultado de la misma. Se han añadido casos adicionales para cubrir combinaciones más específicas y reducir las dependencias entre condiciones.
 - **Total de casos**: 14.
-- **Ventaja**: Ofrece un equilibrio entre exhaustividad y eficiencia, cubriendo todas las condiciones de forma aislada y considerando sus interacciones.
-- **Desventaja**: Incrementa ligeramente el número de pruebas frente a la MC/DC básica, pero sigue siendo mucho más eficiente que la combinatoria total.
 
 ---
 
 ### **Conclusión sobre la cobertura**
 
-- **Eficiencia vs. Exhaustividad**: Las técnicas **Pairwise** y **MC/DC Extendida** ofrecen un excelente equilibrio. Con **14 casos en MC/DC**, se obtiene una cobertura robusta y detallada, sin necesidad de realizar las 28 pruebas de la combinatoria total.
 - **Each-Use**: Útil para cubrir valores individuales de forma básica, pero insuficiente para analizar interacciones.
 - **Decisiones (13 casos)**: Asegura una cobertura lógica completa, pero no garantiza que todas las condiciones sean evaluadas individualmente como en MC/DC.
-- **Cobertura alcanzada**: Con **MC/DC Extendida**, se logra una cobertura rigurosa sin caer en el costo de pruebas innecesarias, siendo la técnica recomendada para este caso.
-
+- **Cobertura alcanzada**: Con **MC/DC Extendida**, se logra una cobertura rigurosa sin caer en el costo de pruebas innecesarias.
